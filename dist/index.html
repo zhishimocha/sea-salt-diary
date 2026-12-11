@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#e5f1fa" />
+  <meta name="description" content="海盐记账：把每一笔赚到的钱，慢慢填成看得见的目标。" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icons/favicon-48.png" sizes="48x48" type="image/png" />
+  <link rel="apple-touch-icon" href="./icons/sea-salt-cat-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="海盐记账" />
+  <title>海盐记账</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="icon-btn" id="backBtn" hidden aria-label="返回">‹</button>
+      <div>
+        <p class="eyebrow">SEA SALT DIARY</p>
+        <h1 id="pageTitle">海盐记账</h1>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="searchBtn" aria-label="搜索账单">⌕</button>
+        <button class="icon-btn" id="settingsBtn" aria-label="设置">⚙</button>
+      </div>
+    </header>
+
+    <main id="app" tabindex="-1"></main>
+
+    <button class="income-fab" id="incomeFab"><span>＋</span> 记一笔收益</button>
+
+    <nav class="bottom-nav" aria-label="主要导航">
+      <button data-page="home" class="active"><span>⌂</span>首页</button>
+      <button data-page="projects"><span>▦</span>项目</button>
+      <button data-page="review"><span>▥</span>复盘</button>
+    </nav>
+  </div>
+
+  <dialog id="modal" class="modal"><div id="modalBody"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./xlsx.full.min.js"></script>
+  <script type="module" src="./app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js', { scope: './' }));
+    }
+  </script>
+</body>
+</html>

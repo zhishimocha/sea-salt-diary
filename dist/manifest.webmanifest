@@ -1,0 +1,39 @@
+{
+  "id": "./",
+  "name": "海盐记账",
+  "short_name": "海盐记账",
+  "description": "把每一笔赚到的钱，慢慢填成看得见的目标。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone"],
+  "background_color": "#fffaf0",
+  "theme_color": "#e5f1fa",
+  "icons": [
+    {
+      "src": "./icons/sea-salt-cat-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/sea-salt-cat-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/sea-salt-cat-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/sea-salt-cat-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
