@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sea-salt-static-v13';
+const CACHE_NAME = 'sea-salt-static-v14';
 const APP_SHELL = [
   './',
   './index.html',
