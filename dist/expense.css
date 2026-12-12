@@ -66,3 +66,10 @@ html:not([data-expense-theme="ocean"]) .metrics{border-color:#e4ddd4}
 .category .info small{display:block;font-size:12px;line-height:1.4}
 .category .icon{width:36px;height:36px;flex-shrink:0}
 html:not([data-expense-theme="ocean"]) .category.card{border:0;border-radius:16px}
+
+.expense-palette{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px 4px;padding:8px 0 12px;justify-items:center}
+.expense-swatch{width:30px;height:30px;border:3px solid transparent;border-radius:50%;padding:0}
+.expense-swatch.selected{border-color:white;outline:2px solid #7b9fc7}
+.category-delete{display:block;width:100%;margin-top:10px;font-size:13px}
+.danger:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:350px){.expense-swatch{width:25px;height:25px}}
