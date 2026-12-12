@@ -26,3 +26,27 @@ h3{font-size:14px}
 #nav small{font-size:12px}
 #nav #add{font-size:26px}
 @media(max-width:370px){.category .money{font-size:18px}.metrics b{font-size:13px}.choice{font-size:11px}.hero .money{font-size:28px}}
+
+/* Default: shared income ledger appearance. Original expense theme remains above. */
+.ledger-switch{flex-shrink:0;text-decoration:none;background:#fff9ee;color:#527da6;border-radius:22px;padding:8px 13px;font-weight:700;font-size:13px;box-shadow:0 4px 12px #688fa51a;white-space:nowrap}
+.gear{flex-shrink:0;width:38px;height:38px;border-radius:50%;background:var(--paper);box-shadow:var(--shadow);font-size:18px}
+html:not([data-expense-theme="ocean"]){--sea:#729dce;--ink:#5f5351;--muted:#947168;--paper:#fff9ee;--blue:#e5f1fa;--shadow:0 8px 22px rgba(104,120,142,.13);background:#e5f1fa}
+html:not([data-expense-theme="ocean"]) body{background:linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.35) 1px,transparent 1px),#e5f1fa;background-size:24px 24px;color:var(--ink)}
+html:not([data-expense-theme="ocean"]) .card{background:var(--paper);border:1px solid rgba(148,113,104,.15);border-radius:18px}
+html:not([data-expense-theme="ocean"]) .money{color:#647f9f}
+html:not([data-expense-theme="ocean"]) .hero .money{color:#5f7fa8}
+html:not([data-expense-theme="ocean"]) h2{font-family:"Kaiti SC","STKaiti",serif;color:#7a96b7;font-size:17px}
+html:not([data-expense-theme="ocean"]) .plain{color:#7898bd}
+html:not([data-expense-theme="ocean"]) .bar{background:#e4ddd4}
+html:not([data-expense-theme="ocean"]) .primary{background:#729dce}
+html:not([data-expense-theme="ocean"]) .secondary,html:not([data-expense-theme="ocean"]) .choice,html:not([data-expense-theme="ocean"]) .chips button,html:not([data-expense-theme="ocean"]) .icon{background:#edf4fb}
+html:not([data-expense-theme="ocean"]) .chosen,html:not([data-expense-theme="ocean"]) .active-pill{background:#dcebf8!important;color:#527da6!important}
+html:not([data-expense-theme="ocean"]) dialog{background:#fff9ee}
+html:not([data-expense-theme="ocean"]) #nav{background:#fff9ee;border-radius:0}
+html:not([data-expense-theme="ocean"]) #nav button[data-page]{color:#9b8a84;border-radius:14px;padding:6px 10px}
+html:not([data-expense-theme="ocean"]) #nav button.active{background:#e5f1fa;color:#729dce}
+html:not([data-expense-theme="ocean"]) #nav button.active small{color:#729dce}
+html:not([data-expense-theme="ocean"]) input,html:not([data-expense-theme="ocean"]) select{background:#fffdf8;border-color:#e5ddd1}
+html:not([data-expense-theme="ocean"]) .amount{color:#5f7fa8}
+html:not([data-expense-theme="ocean"]) .metrics{border-color:#e4ddd4}
+@media(max-width:370px){.ledger-switch{padding:8px 9px;font-size:12px}.gear{width:34px;height:34px}.top{gap:5px}}
