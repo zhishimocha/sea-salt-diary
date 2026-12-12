@@ -50,3 +50,19 @@ html:not([data-expense-theme="ocean"]) input,html:not([data-expense-theme="ocean
 html:not([data-expense-theme="ocean"]) .amount{color:#5f7fa8}
 html:not([data-expense-theme="ocean"]) .metrics{border-color:#e4ddd4}
 @media(max-width:370px){.ledger-switch{padding:8px 9px;font-size:12px}.gear{width:34px;height:34px}.top{gap:5px}}
+
+/* Align expense navigation and category cards with income ledger. */
+#expense{padding-bottom:calc(166px + env(safe-area-inset-bottom))}
+#nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;width:min(100%,720px);height:calc(72px + env(safe-area-inset-bottom));padding:8px 8px env(safe-area-inset-bottom);border-radius:0}
+#nav button[data-page]{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:400;line-height:1.1}
+#nav button[data-page] small{font-weight:400;margin-top:4px}
+.expense-fab{position:fixed;z-index:6;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);min-width:174px;border:0;border-radius:999px;padding:13px 20px;background:var(--sea);color:white;font-size:15px;font-weight:700;box-shadow:0 10px 24px rgba(82,113,151,.32);white-space:nowrap}
+.expense-fab span{font-size:19px}
+.category.card{position:relative;overflow:hidden;align-items:center;gap:12px;padding:13px 14px 13px 18px;border:0;border-radius:16px}
+.category.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--accent)}
+.category .info{display:grid;gap:2px;min-width:0;flex:1}
+.category .info>b{font-size:15px;line-height:1.4}
+.category .money{display:block;font:700 20px/1.35 Georgia,serif;overflow-wrap:anywhere}
+.category .info small{display:block;font-size:12px;line-height:1.4}
+.category .icon{width:36px;height:36px;flex-shrink:0}
+html:not([data-expense-theme="ocean"]) .category.card{border:0;border-radius:16px}
