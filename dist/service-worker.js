@@ -1,9 +1,12 @@
-const CACHE_NAME = 'sea-salt-static-v12';
+const CACHE_NAME = 'sea-salt-static-v13';
 const APP_SHELL = [
   './',
   './index.html',
   './styles.css',
   './app.js',
+  './expense.html',
+  './expense.css',
+  './expense.js',
   './xlsx.full.min.js',
   './manifest.webmanifest',
   './icons/sea-salt-cat-192.png',
@@ -31,7 +34,7 @@ self.addEventListener('fetch', event => {
   if (requestUrl.origin !== self.location.origin) return;
 
   if (event.request.mode === 'navigate') {
-    event.respondWith(fetch(event.request).catch(() => caches.match('./index.html')));
+    event.respondWith(fetch(event.request).catch(() => caches.match(event.request).then(cached => cached || caches.match(requestUrl.pathname.endsWith('/expense.html') ? './expense.html' : './index.html'))));
     return;
   }
 
