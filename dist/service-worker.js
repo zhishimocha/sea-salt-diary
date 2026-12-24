@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sea-salt-static-v20';
+const CACHE_NAME = 'sea-salt-static-v21';
 const APP_SHELL = [
   './',
   './index.html',
@@ -47,4 +47,5 @@ self.addEventListener('fetch', event => {
   }
   event.respondWith(caches.match(event.request).then(cached => cached || fetch(event.request)));
 });
+
 
