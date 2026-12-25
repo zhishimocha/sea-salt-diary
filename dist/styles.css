@@ -193,3 +193,13 @@ textarea { min-height:80px; resize:vertical; }
 @media (min-width:640px) { .metric-grid { grid-template-columns:repeat(4,1fr); } }
 @media (max-width:370px) { #app { padding-inline:10px; } .topbar { grid-template-columns:76px 1fr 76px; padding-inline:8px; } .topbar-actions { gap:2px; } .icon-btn { width:36px; height:36px; } .form-grid { grid-template-columns:1fr; } .bottom-nav button { font-size:11px; } .wealth-grid { gap:4px; } }
 @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto!important; transition:none!important; } }
+
+/* Income overview: compact, two-sided main project cards. */
+.project-card.main-project-card { padding:14px 16px 14px 15px; }
+.main-project-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; min-height:36px; }
+.main-project-info { min-width:0; display:flex; flex-direction:column; gap:4px; }
+.main-project-info .project-title { font-size:15px; }
+.main-project-info .project-title span { min-width:0; overflow-wrap:anywhere; }
+.main-project-count { font-size:12px; padding-left:19px; }
+.main-project-amount { font:600 17px Georgia,"Times New Roman",serif; color:#647f9f; text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; align-self:center; }
+.main-project-goal { margin-top:8px; text-align:right; font-size:12px; }
