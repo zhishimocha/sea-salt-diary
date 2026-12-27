@@ -67,7 +67,7 @@ function categories(){
   const forCat=id=>rs.filter(r=>r.cat===id),forSub=(id,sid)=>rs.filter(r=>r.cat===id&&r.sub===sid);
   const activeSubs=c=>visibleSubs(c).filter(x=>!['未细分','未分类','墙外（待分类）'].includes(x.name)||sum(forSub(c.id,x.id))!==0);
   if(!c){
-    root.innerHTML='<div class="category-controls">'+filterBlock+'<button id="newcat" class="plain" aria-label="新增分类">＋</button></div><section class="card scope-total"><div class="between"><span>支出合计</span><b>'+money(sum(rs))+'</b></div></section>'+[...data.categories].sort((a,b)=>sum(forCat(b.id))-sum(forCat(a.id))).map(c=>'<button class="card category" style="--accent:'+esc(c.color)+'" data-cat="'+esc(c.id)+'"><span class="icon">'+esc(c.icon)+'</span><span class="info"><b>'+esc(c.name)+'</b><span class="money">'+money(sum(forCat(c.id)))+'</span></span>›</button>').join('');
+    root.innerHTML='<div class="category-controls">'+filterBlock+'<button id="newcat" class="plain" aria-label="新增分类">＋</button></div>'+[...data.categories].sort((a,b)=>sum(forCat(b.id))-sum(forCat(a.id))).map(c=>'<button class="card category" style="--accent:'+esc(c.color)+'" data-cat="'+esc(c.id)+'"><span class="icon">'+esc(c.icon)+'</span><span class="info"><b>'+esc(c.name)+'</b><span class="money">'+money(sum(forCat(c.id)))+'</span></span>›</button>').join('');
     $('#newcat').onclick=()=>categoryForm();root.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{catId=b.dataset.cat;render();window.scrollTo(0,0)});bindScopes();return;
   }
   const selected=s?forSub(c.id,s.id):forCat(c.id);
