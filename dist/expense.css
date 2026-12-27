@@ -92,4 +92,4 @@ html:not([data-expense-theme="ocean"]) .category.card{border:0;border-radius:16p
 .category-controls{display:flex;align-items:center;gap:8px;margin:4px 0 12px}.category-controls .scope-pills{flex:1;margin:0}.category-controls #newcat{flex:none;padding:8px 12px;font-size:1.1rem}
 
 /* Compact the titleless current-month controls and today's empty state. */
-.review-top.compact-review-top{margin-bottom:2px}.compact-period-nav{margin:0 0 2px;min-height:28px}.compact-period-nav .plain{padding:0 10px;min-width:32px;height:28px;line-height:1}.today-expense-card.is-empty h2{margin-bottom:4px}.today-expense-card.is-empty .empty{padding:9px 8px}
+.today-expense-card.is-empty h2{margin-bottom:4px}.today-expense-card.is-empty .empty{padding:9px 8px}
