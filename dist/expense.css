@@ -88,3 +88,5 @@ html:not([data-expense-theme="ocean"]) .category.card{border:0;border-radius:16p
 .rank-value{display:flex;align-items:center;gap:7px;white-space:nowrap}
 .rank-value .chevron{color:var(--sea);font-size:19px;line-height:1}
 .rank-item:active{opacity:.7}
+
+.category-controls{display:flex;align-items:center;gap:8px;margin:4px 0 12px}.category-controls .scope-pills{flex:1;margin:0}.category-controls #newcat{flex:none;padding:8px 12px;font-size:1.1rem}
