@@ -126,6 +126,7 @@ function milestoneReachedDate(ownerType,ownerId,amountCents){
 function setRoute(page, detail=null){ route={page,detail}; $$('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page)); $('#backBtn').hidden=!detail; render(); window.scrollTo({top:0,behavior:'smooth'}); }
 function setTitle(title){ $('#pageTitle').textContent=title; }
 function render(){
+  $('#ledgerSwitch').hidden=!(state.initialized&&route.page==='home'&&!route.detail);
   if(!state.initialized){ renderWizard(); return; }
   $('#searchBtn').hidden=false;
   $('#incomeFab').hidden=false;
@@ -159,7 +160,7 @@ function renderHome(){
       <div class="money">${fmt(total)}</div>
       <div class="progress-track"><div class="progress-bar" style="width:${clamp(pct,0,100)}%"></div></div>
       <div class="row-between muted"><span>已完成 ${pct.toFixed(1)}%</span><span>还差 ${fmt(Math.max(0,goal-total))}</span></div>
-      <div class="goal-meta"><span class="chip">${Math.floor(Math.max(0,total)/unit)} 格已点亮</span><span class="chip">每格 ${fmt(unit)}</span>${total>goal?'<span class="chip">已超额完成 ✦</span>':''}</div>
+      ${total>goal?'<div class="goal-meta"><span class="chip">已超额完成 ✦</span></div>':''}
     </section>
     <section class="paper-card">
       <div class="section-head"><h2>财富填色本</h2><span class="muted">${allCells>200?`200格缩略 · 原${allCells}格`:`共${allCells}格`}</span></div>
