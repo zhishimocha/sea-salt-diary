@@ -284,20 +284,18 @@ function showIncomeForm(existing=null, presetProject=route.detail?.type==='proje
     const main=project(mainId), subs=visibleChildren(mainId);
     if(selectedId!==mainId&&subs.some(p=>p.id===selectedId))return selectedId;
     if(preserveDirect&&selectedId===mainId)return mainId;
-    if(main?.name==='羊毛'){
-      const counts=new Map(subs.map(p=>[p.id,0]));
-      for(const record of state.incomes){
-        if(counts.has(record.projectId))counts.set(record.projectId,counts.get(record.projectId)+1);
-      }
-      let bestId=mainId,bestCount=0;
-      for(const sub of subs){
-        const count=counts.get(sub.id);
-        if(count>bestCount){bestId=sub.id;bestCount=count;}
-      }
-      return bestId;
-    }
     const defaultName=main?.name==='银行'?'工行':main?.name==='财神爱我'?'卡券':null;
-    return (defaultName&&subs.find(p=>p.name===defaultName)?.id)||mainId;
+    const fallbackId=(defaultName&&subs.find(p=>p.name===defaultName)?.id)||mainId;
+    const counts=new Map(subs.map(p=>[p.id,0]));
+    for(const record of state.incomes){
+      if(counts.has(record.projectId))counts.set(record.projectId,counts.get(record.projectId)+1);
+    }
+    let bestId=fallbackId,bestCount=counts.get(fallbackId)||0;
+    for(const sub of subs){
+      const count=counts.get(sub.id);
+      if(count>bestCount){bestId=sub.id;bestCount=count;}
+    }
+    return bestId;
   };
   const subprojectOptions=(mainId,selectedId)=>{
     const main=project(mainId), subs=visibleChildren(mainId);
