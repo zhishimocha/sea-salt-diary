@@ -93,3 +93,15 @@ html:not([data-expense-theme="ocean"]) .category.card{border:0;border-radius:16p
 
 /* Compact the titleless current-month controls and today's empty state. */
 .today-expense-card.is-empty h2{margin-bottom:4px}.today-expense-card.is-empty .empty{padding:9px 8px}
+
+
+/* Match the income goal card without changing the optional ocean theme. */
+html:not([data-expense-theme="ocean"]) .budget-hero{position:relative;padding:22px 15px 15px;overflow:hidden}
+html:not([data-expense-theme="ocean"]) .budget-hero::before{content:"";position:absolute;width:66px;height:20px;top:-5px;left:calc(50% - 33px);background:rgba(245,223,169,.68);transform:rotate(-2deg);border-left:1px dashed #d6bd82;border-right:1px dashed #d6bd82;z-index:2;pointer-events:none}
+html:not([data-expense-theme="ocean"]) .budget-hero::after{content:"";position:absolute;inset:7px;border:1px dashed rgba(114,157,206,.35);border-radius:16px;pointer-events:none}
+html:not([data-expense-theme="ocean"]) .budget-hero>*{position:relative;z-index:1}
+html:not([data-expense-theme="ocean"]) .budget-hero-title{color:#947168;font-size:14px;font-weight:400}
+html:not([data-expense-theme="ocean"]) .budget-hero #budgetlink{color:var(--sea);padding:6px;font-size:16px}
+html:not([data-expense-theme="ocean"]) .budget-hero .money{font:700 clamp(30px,9vw,42px) Georgia,"Times New Roman",serif;margin:3px 0;color:#5f7fa8}
+html:not([data-expense-theme="ocean"]) .budget-hero .bar{height:10px;background:#e8e2da;margin:14px 0 5px}
+html:not([data-expense-theme="ocean"]) .budget-hero .between.muted{color:#9a8984;font-size:13px}
