@@ -215,6 +215,7 @@ textarea { min-height:80px; resize:vertical; }
 .topbar.ledger-home{grid-template-columns:80px minmax(0,1fr) 80px;padding-inline:14px}
 .topbar.ledger-home .topbar-actions{width:80px;height:34px;justify-content:space-around;align-items:center;gap:0;background:var(--paper);border-radius:999px;padding:0}
 .topbar.ledger-home .topbar-actions .icon-btn{width:40px;height:34px;background:transparent;box-shadow:none;font-size:17px;display:grid;place-items:center}
+.topbar.ledger-home #searchBtn{font-size:21px}
 @media(max-width:330px){.topbar.ledger-home{padding-inline:8px}}
 
 /* Main project list: match expense card dimensions and scroll only the list. */
