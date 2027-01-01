@@ -129,6 +129,9 @@ function render(){
   const showLedgerSwitch=state.initialized&&route.page==='home'&&!route.detail;
   $('#ledgerSwitch').hidden=!showLedgerSwitch;
   $('.topbar').classList.toggle('ledger-home',showLedgerSwitch);
+  const projectListScreen=state.initialized&&route.page==='projects'&&!route.detail;
+  $('.app-shell').classList.toggle('project-list-screen',projectListScreen);
+  document.documentElement.classList.toggle('ledger-list-screen',projectListScreen);
   if(!state.initialized){ renderWizard(); return; }
   $('#searchBtn').hidden=false;
   $('#incomeFab').hidden=false;
@@ -177,7 +180,7 @@ function renderHome(){
 
 function renderProjects(){
   setTitle('项目'); const mains=state.projects.filter(p=>!p.parentId&&!p.archived).sort((a,b)=>sumProject(b.id)-sumProject(a.id));
-  app.innerHTML=`<div class="section-head"><h2>我的赚钱项目</h2><button class="primary" id="addProject">＋ 新增</button></div>${mains.length?`<div class="project-list">${mains.map(p=>{const v=sumProject(p.id),n=visibleChildren(p.id).length;return `<button class="project-card main-project-card" data-id="${p.id}" style="--project-color:${p.color}"><div class="main-project-row"><div class="main-project-info"><div class="project-title"><i class="project-dot"></i><span>${esc(p.name)}</span></div><div class="muted main-project-count">${n} 个子项目</div></div><strong class="main-project-amount">${fmt(v)}</strong></div>${p.goalCents?`<div class="muted main-project-goal">目标 ${percent(v,p.goalCents).toFixed(0)}%</div>`:''}${p.goalCents?`<div class="progress-track"><div class="progress-bar" style="width:${clamp(percent(v,p.goalCents),0,100)}%;background:${p.color}"></div></div>`:''}</button>`}).join('')}</div>`:`<div class="paper-card empty"><div class="empty-art">🧺</div><h2>先装进第一个赚钱项目</h2><p>例如“银行”“卡券”“广告”，以后再慢慢拆成子项目。</p><button class="primary" id="emptyAdd">新增项目</button></div>`}`;
+  app.innerHTML=`<div class="section-head"><h2>我的赚钱项目</h2><button class="primary" id="addProject">＋ 新增</button></div><div class="project-list-viewport">${mains.length?`<div class="project-list">${mains.map(p=>{const v=sumProject(p.id),n=visibleChildren(p.id).length;return `<button class="project-card main-project-card" data-id="${p.id}" style="--project-color:${p.color}"><div class="main-project-row"><div class="main-project-info"><div class="project-title"><i class="project-dot"></i><span>${esc(p.name)}</span></div><div class="muted main-project-count">${n} 个子项目</div></div><strong class="main-project-amount">${fmt(v)}</strong></div>${p.goalCents?`<div class="muted main-project-goal">目标 ${percent(v,p.goalCents).toFixed(0)}%</div>`:''}${p.goalCents?`<div class="progress-track"><div class="progress-bar" style="width:${clamp(percent(v,p.goalCents),0,100)}%;background:${p.color}"></div></div>`:''}</button>`}).join('')}</div>`:`<div class="paper-card empty"><div class="empty-art">🧺</div><h2>先装进第一个赚钱项目</h2><p>例如“银行”“卡券”“广告”，以后再慢慢拆成子项目。</p><button class="primary" id="emptyAdd">新增项目</button></div>`}</div>`;
   $('#addProject')?.addEventListener('click',()=>showProjectForm()); $('#emptyAdd')?.addEventListener('click',()=>showProjectForm());
   $$('.project-card').forEach(b=>b.addEventListener('click',()=>setRoute('projects',{type:'project',id:b.dataset.id})));
 }

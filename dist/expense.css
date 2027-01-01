@@ -107,13 +107,20 @@ html:not([data-expense-theme="ocean"]) .budget-hero .bar{height:10px;background:
 html:not([data-expense-theme="ocean"]) .budget-hero .between.muted{color:#9a8984;font-size:13px}
 
 /* Shared income/expense ledger mode switch. */
-.ledger-mode-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;flex:0 0 96px;width:96px;min-height:40px;padding:3px;border:0;border-radius:999px;background:#fff9ee;color:#527da6;font-size:13px;font-weight:700;line-height:1.2;white-space:nowrap}
+.ledger-mode-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;flex:0 0 80px;width:80px;height:34px;padding:3px;border:0;border-radius:999px;background:#fff9ee;color:#527da6;font-size:12px;font-weight:600;line-height:1.2;white-space:nowrap}
 .ledger-mode-switch[hidden]{display:none!important}
-.ledger-mode-switch>a,.ledger-mode-switch>span{display:flex;align-items:center;justify-content:center;min-width:0;padding:5px 0;border-radius:999px;text-decoration:none;color:inherit}
-.ledger-mode-switch>.ledger-mode-active{background:#729dce;color:#fff}
+.ledger-mode-switch>a,.ledger-mode-switch>span{display:flex;align-items:center;justify-content:center;min-width:0;padding:3px 0;border-radius:999px;text-decoration:none;color:inherit}
+.ledger-mode-switch>.ledger-mode-active{background:#cde4f5;color:#527da6}
 .ledger-mode-switch>a:focus-visible{outline:2px solid #729dce;outline-offset:-2px}
 .home-ledger-top{gap:8px}
-.home-ledger-top .search{flex:1;min-width:0;width:0}
-.home-ledger-top .gear{width:38px;height:38px}
-@media(max-width:370px){.home-ledger-top .gear{width:36px;height:36px}}
+.home-ledger-top .search{flex:1;min-width:0;width:0;height:34px;padding:0 11px;border:0;border-radius:999px;background:var(--paper)}
+html:not([data-expense-theme="ocean"]) .home-ledger-top .search{background:var(--paper)}
+.home-ledger-top .gear{width:34px;height:34px;box-shadow:none;font-size:17px}
 @media(max-width:330px){.home-ledger-top{margin-inline:-6px;gap:5px}.home-ledger-top .search{padding-inline:8px;font-size:12px}}
+
+/* Main categories: stationary controls with a scrollable list only when needed. */
+html.ledger-list-screen,html.ledger-list-screen body{overflow:hidden;min-height:0}
+#expense.category-list-screen{display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:0;overflow:hidden;padding-bottom:calc(148px + env(safe-area-inset-bottom))}
+.category-list-screen>.category-controls{flex:0 0 auto}
+.category-list-viewport{flex:1;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;padding:4px;margin:-4px;display:grid;gap:12px;align-content:start}
+.category-list-viewport>.category.card{min-height:76px;margin-bottom:0}

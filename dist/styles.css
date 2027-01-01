@@ -205,12 +205,27 @@ textarea { min-height:80px; resize:vertical; }
 .main-project-goal { margin-top:8px; text-align:right; font-size:12px; }
 
 /* Shared income/expense ledger mode switch. */
-.ledger-mode-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;flex:0 0 96px;width:96px;min-height:40px;padding:3px;border:0;border-radius:999px;background:#fff9ee;color:#527da6;font-size:13px;font-weight:700;line-height:1.2;white-space:nowrap}
+.ledger-mode-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;flex:0 0 80px;width:80px;height:34px;padding:3px;border:0;border-radius:999px;background:#fff9ee;color:#527da6;font-size:12px;font-weight:600;line-height:1.2;white-space:nowrap}
 .ledger-mode-switch[hidden]{display:none!important}
-.ledger-mode-switch>a,.ledger-mode-switch>span{display:flex;align-items:center;justify-content:center;min-width:0;padding:5px 0;border-radius:999px;text-decoration:none;color:inherit}
-.ledger-mode-switch>.ledger-mode-active{background:#729dce;color:#fff}
+.ledger-mode-switch>a,.ledger-mode-switch>span{display:flex;align-items:center;justify-content:center;min-width:0;padding:3px 0;border-radius:999px;text-decoration:none;color:inherit}
+.ledger-mode-switch>.ledger-mode-active{background:#cde4f5;color:#527da6}
 .ledger-mode-switch>a:focus-visible{outline:2px solid #729dce;outline-offset:-2px}
 .topbar-left{display:flex;align-items:center;justify-content:flex-start;min-width:0}
 .topbar-left #backBtn[hidden]{display:none!important}
-.topbar.ledger-home{grid-template-columns:96px minmax(0,1fr) 96px;padding-inline:14px}
+.topbar.ledger-home{grid-template-columns:80px minmax(0,1fr) 80px;padding-inline:14px}
+.topbar.ledger-home .topbar-actions{width:80px;height:34px;justify-content:space-around;align-items:center;gap:0;background:var(--paper);border-radius:999px;padding:0}
+.topbar.ledger-home .topbar-actions .icon-btn{width:40px;height:34px;background:transparent;box-shadow:none;font-size:17px;display:grid;place-items:center}
 @media(max-width:330px){.topbar.ledger-home{padding-inline:8px}}
+
+/* Main project list: match expense card dimensions and scroll only the list. */
+html.ledger-list-screen,html.ledger-list-screen body{overflow:hidden;min-height:0}
+.app-shell.project-list-screen{display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:0;overflow:hidden}
+.project-list-screen .topbar{flex:0 0 auto}
+.project-list-screen #app{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding-bottom:calc(var(--nav-h) + 76px + env(safe-area-inset-bottom))}
+.project-list-screen #app>.section-head{flex:0 0 auto}
+.project-list-viewport{flex:1;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;padding:4px;margin:-4px}
+.project-list-viewport .project-list{gap:12px;align-content:start}
+.project-card.main-project-card{min-height:76px;padding:13px 14px 13px 18px}
+.main-project-card .main-project-row{min-height:50px;grid-template-columns:minmax(0,1fr) minmax(0,auto)}
+.main-project-card .project-dot{flex-shrink:0}
+.main-project-card .main-project-amount{font-size:20px;font-weight:700;white-space:normal;overflow-wrap:anywhere}
