@@ -126,7 +126,9 @@ function milestoneReachedDate(ownerType,ownerId,amountCents){
 function setRoute(page, detail=null){ route={page,detail}; $$('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page)); $('#backBtn').hidden=!detail; render(); window.scrollTo({top:0,behavior:'smooth'}); }
 function setTitle(title){ $('#pageTitle').textContent=title; }
 function render(){
-  $('#ledgerSwitch').hidden=!(state.initialized&&route.page==='home'&&!route.detail);
+  const showLedgerSwitch=state.initialized&&route.page==='home'&&!route.detail;
+  $('#ledgerSwitch').hidden=!showLedgerSwitch;
+  $('.topbar').classList.toggle('ledger-home',showLedgerSwitch);
   if(!state.initialized){ renderWizard(); return; }
   $('#searchBtn').hidden=false;
   $('#incomeFab').hidden=false;

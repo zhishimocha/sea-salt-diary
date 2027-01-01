@@ -203,3 +203,14 @@ textarea { min-height:80px; resize:vertical; }
 .main-project-count { font-size:12px; padding-left:19px; }
 .main-project-amount { font:600 17px Georgia,"Times New Roman",serif; color:#647f9f; text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; align-self:center; }
 .main-project-goal { margin-top:8px; text-align:right; font-size:12px; }
+
+/* Shared income/expense ledger mode switch. */
+.ledger-mode-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;flex:0 0 96px;width:96px;min-height:40px;padding:3px;border:0;border-radius:999px;background:#fff9ee;color:#527da6;font-size:13px;font-weight:700;line-height:1.2;white-space:nowrap}
+.ledger-mode-switch[hidden]{display:none!important}
+.ledger-mode-switch>a,.ledger-mode-switch>span{display:flex;align-items:center;justify-content:center;min-width:0;padding:5px 0;border-radius:999px;text-decoration:none;color:inherit}
+.ledger-mode-switch>.ledger-mode-active{background:#729dce;color:#fff}
+.ledger-mode-switch>a:focus-visible{outline:2px solid #729dce;outline-offset:-2px}
+.topbar-left{display:flex;align-items:center;justify-content:flex-start;min-width:0}
+.topbar-left #backBtn[hidden]{display:none!important}
+.topbar.ledger-home{grid-template-columns:96px minmax(0,1fr) 96px;padding-inline:14px}
+@media(max-width:330px){.topbar.ledger-home{padding-inline:8px}}
