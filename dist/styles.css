@@ -138,7 +138,7 @@ textarea { min-height:80px; resize:vertical; }
 .heatmap.month-view { grid-auto-flow:row; grid-template-columns:repeat(7,28px); grid-template-rows:none; grid-auto-columns:unset; gap:5px; margin-inline:auto; }
 .heatmap.month-view .heat-day { width:28px; height:28px; border-radius:6px; }
 .period-caption { margin:2px 0 4px; color:#9b8982; font-size:12px; }
-.net-rule { margin:10px 0 0; color:#a08d85; font-size:12px; }
+.review-summary { text-align:center; padding-block:22px; }
 .review-level-control { position:relative; display:flex; align-items:center; justify-content:center; min-width:96px; padding:4px 9px; border:1px dashed #b8cce0; border-radius:999px; background:#eef5fb; color:#7898bc; white-space:nowrap; }
 .review-level-control::after { content:'⌄'; position:absolute; right:10px; top:50%; transform:translateY(-58%); color:#6f8fb3; pointer-events:none; }
 .review-level-control select { appearance:none; -webkit-appearance:none; width:100%; min-height:30px; padding:3px 20px 3px 6px; border:0; border-radius:0; background:transparent; box-shadow:none; color:#6688ad; font-size:13px; font-weight:700; text-align:center; text-align-last:center; }
